@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --color-bg-dark: #171717;
+    --color-bg-panel: #1f1f1f;
+    --color-text-primary: #f5f5f5;
+    --color-text-muted: #737373;
+    --color-accent-lime: #d9ff3d;
+    --color-accent-blue: #0029b2;
+
+    --background: 0 0% 9%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 72 100% 62%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 72 100% 62%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 72 100% 62%;
+    --radius: 0rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .heading-font {
+    font-family: Impact, 'Arial Black', 'Franklin Gothic', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+  }
+
+  .char-wrap {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .char {
+    display: inline-block;
+    will-change: transform;
+    transform: translateY(100%);
+    white-space: pre;
+  }
+
+  .badge-path {
+    fill: none;
+    stroke: #d9ff3d;
+    stroke-width: 0.5;
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+  }
+
+  .nav-link {
+    position: relative;
+    color: #737373;
+    transition: color 0.1s ease;
+  }
+
+  .nav-link:hover {
+    color: #d9ff3d;
+  }
+
+  .nav-link.active {
+    color: #f5f5f5;
+  }
+
+  .btn-lime {
+    background-color: #d9ff3d;
+    color: #171717;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 16px 40px;
+    transition: all 0.15s ease;
+    border: 2px solid #d9ff3d;
+  }
+
+  .btn-lime:hover {
+    background-color: transparent;
+    color: #d9ff3d;
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: #d9ff3d;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 16px 40px;
+    border: 2px solid #d9ff3d;
+    transition: all 0.15s ease;
+  }
+
+  .btn-outline:hover {
+    background-color: #d9ff3d;
+    color: #171717;
+  }
+
+  .section-padding {
+    padding: 120px 5vw;
+  }
+
+  .card-project {
+    background-color: #f5f5f5;
+    color: #171717;
+    border-left: 4px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .card-project:hover {
+    border-left-color: #d9ff3d;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .input-dark {
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #333;
+    color: #f5f5f5;
+    padding: 12px 0;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+  }
+
+  .input-dark:focus {
+    outline: none;
+    border-bottom-color: #d9ff3d;
+  }
+
+  .input-dark::placeholder {
+    color: #555;
+  }
+
+  .tunnel-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+
+  .tunnel-image {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate3d(-50%, -50%, 0);
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@layer utilities {
+  .text-lime {
+    color: #d9ff3d;
+  }
+
+  .bg-lime {
+    background-color: #d9ff3d;
+  }
+
+  .text-blue-accent {
+    color: #0029b2;
+  }
+
+  .bg-blue-accent {
+    background-color: #0029b2;
+  }
+}
